@@ -1,0 +1,18 @@
+import matplotlib.pyplot as plt
+
+def draw_graph(G, infected, recovered, susceptible):
+    plt.figure(figsize=(8, 8))
+    pos = nx.spring_layout(G, seed=42, k=0.15, iterations=20)
+
+    nx.draw_networkx_nodes(G, pos, nodelist=susceptible, node_color='blue', node_size=50, label='Susceptible')
+    nx.draw_networkx_nodes(G, pos, nodelist=infected, node_color='red', node_size=50, label='Infected')
+    nx.draw_networkx_nodes(G, pos, nodelist=recovered, node_color='green', node_size=50, label='Recovered')
+    nx.draw_networkx_edges(G, pos, alpha=0.3)
+    nx.draw_networkx_labels(G, pos, font_size=6)
+
+    plt.title("Network Visualization with SIR Model")
+    plt.axis('off')
+    plt.legend()
+    plt.show()
+
+draw_graph(G, infected, recovered, susceptible)
